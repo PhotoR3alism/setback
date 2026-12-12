@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setback — fit any design to any lot</title>
+<meta name="description" content="Setback checks your drawings against local zoning bylaws and the Ontario Building Code before you apply for a permit, and reshapes the design where it doesn't fit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#121212,#f3f1ec);--mute:light-dark(#5b5b5b,#a6a39d);--con:light-dark(#efeee9,#1c1c1b);--red:#e2361f;--night:#0f0f0f;--paper:#f3f1ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:850;line-height:.98;margin:0;letter-spacing:-.02em;font-stretch:112%}
+h2{font-size:clamp(36px,6vw,76px)}
+p{margin:0}.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:56ch;margin-top:18px}
+.note{font-size:13px;color:var(--mute)}
+a{color:inherit}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;font:700 17px Inter,sans-serif;padding:0 26px;min-height:56px;border-radius:999px;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}.cta:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:10;mix-blend-mode:difference;color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:850 22px Archivo,sans-serif;font-stretch:115%;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
+.nav nav a{text-decoration:none}
+@media(max-width:720px){.nav nav a:not(:last-child){display:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="8" width="12" height="11" fill="currentColor"/></svg>Setback</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#adapt">Adapt</a><a href="#coverage">Coverage</a><a href="app/">Open the app</a></nav>
+</div></header>
+
+<style>
+#top{background:var(--night);color:var(--paper);min-height:100svh;display:grid;align-items:end;padding:120px 0 56px;position:relative;overflow:hidden}
+#top>.wrap{width:100%}
+#top h1{font-size:clamp(52px,11.5vw,168px);font-stretch:118%;line-height:.9}
+#top h1 span{display:block}
+#top h1 .r{color:var(--red)}
+.heroBot{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-top:40px}
+.heroBot p{max-width:44ch;color:#bdb9b1;font-size:clamp(17px,1.5vw,20px)}
+.grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(#f3f1ec 1px,transparent 1px),linear-gradient(90deg,#f3f1ec 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000 40%,#000 70%,transparent)}
+.kin span{opacity:0;transform:translateY(40px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.kin span:nth-child(2){animation-delay:.12s}.kin span:nth-child(3){animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.scrollcue{display:flex;align-items:center;gap:10px;font-size:14px;color:#bdb9b1}
+.scrollcue i{width:1px;height:42px;background:#bdb9b1;display:block;animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<section id="top"><div class="grid" aria-hidden="true"></div><div class="wrap" style="position:relative">
+  <h1 class="kin"><span>Every lot</span><span>has rules.</span><span class="r">Fit them first.</span></h1>
+  <div class="heroBot">
+    <p>Setback checks your drawings against local zoning bylaws and the building code before you apply for a permit. Where something doesn't fit, it reshapes the design so it does.</p>
+    <div class="scrollcue"><i></i>Scroll to watch a house fit its lot</div>
+  </div>
+</div></section>
+
+<style>
+#how{height:340vh;position:relative;background:var(--bg)}
+.stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;max-width:1240px;margin:0 auto;padding:80px 22px 30px}
+@media(max-width:860px){.stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding-top:76px}}
+.steps{position:relative;min-height:260px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;transform:none}
+.step b{display:block;font:600 14px Inter,sans-serif;color:var(--red);margin-bottom:14px}
+.step h2{font-size:clamp(34px,4.6vw,60px)}
+.step p{color:var(--mute);margin-top:16px;max-width:40ch}
+@media(max-width:860px){.steps{min-height:190px}.step p{display:none}}
+.stage{height:100%;max-height:640px;display:grid;place-items:center}
+.stage svg{width:100%;height:100%;max-height:600px}
+.prog{display:flex;gap:6px;margin-top:22px;position:absolute;bottom:-40px;left:0}
+.prog i{width:36px;height:4px;background:var(--con);border-radius:2px;overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left}
+</style>
+<section id="how" aria-label="How it works">
+  <div class="stick">
+    <div class="steps">
+      <div class="step on"><b>The drawing</b><h2>Start with the house you want.</h2><p>Upload a DXF, a PDF or a photo of a plan. Setback reads the footprint, height, roof and cladding.</p></div>
+      <div class="step"><b>The bylaw</b><h2>Then the lot speaks.</h2><p>Setbacks, height, lot coverage and landscaping come from the municipality's zoning bylaw, with the section cited. Ontario Building Code details are checked alongside.</p></div>
+      <div class="step"><b>The fit</b><h2>One click. Fitted.</h2><p>The footprint shrinks only where it must. The roof and cladding change only where the district requires it. Every change is shown, and every change can be undone.</p></div>
+      <div class="prog" aria-hidden="true"><i id="p0"></i><i id="p1"></i><i id="p2"></i></div>
+    </div>
+    <div class="stage"><svg id="st" viewBox="0 0 600 600" role="img" aria-label="A house plan shrinking to fit inside a lot's buildable envelope"></svg></div>
+  </div>
+</section>
+
+<style>
+.marq{background:var(--red);color:#fff;overflow:hidden;padding:22px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:48px;animation:mq 38s linear infinite;font:850 clamp(28px,4vw,48px) Archivo,sans-serif;font-stretch:115%}
+.marq span::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:48px;background:#fff;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-label="Municipalities covered: Toronto, Hamilton, St. Catharines, Niagara Falls, Niagara-on-the-Lake, Sarnia"><div id="mq"></div></div>
+
+<style>
+#layers{padding:120px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.three svg{width:100%;height:auto;display:block;margin-bottom:22px}
+.three h3{font-size:clamp(24px,2.4vw,32px)}
+.three p{color:var(--mute);margin-top:10px}
+</style>
+<section id="layers"><div class="wrap">
+  <h2>Three rulebooks. One check.</h2>
+  <p class="lede">A house has to satisfy the zoning bylaw, the provincial building code and, in some districts, design guidelines. Setback checks all three at once.</p>
+  <div class="three">
+    <div><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" rx="10" fill="var(--con)"/><rect x="40" y="30" width="220" height="140" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="72" y="62" width="156" height="78" fill="var(--red)" opacity=".18" stroke="var(--red)" stroke-width="2" stroke-dasharray="7 5"/><rect x="96" y="76" width="108" height="56" fill="var(--ink)"/><path d="M40 186h220" stroke="var(--ink)" stroke-width="1.5"/><text x="150" y="196" font-size="11" text-anchor="middle" fill="var(--mute)" font-family="Inter,sans-serif">street</text></svg>
+      <h3>Zoning</h3><p>Setbacks, height, lot coverage, building depth and landscaped area, taken from each municipality's own bylaw and cited by section.</p></div>
+    <div><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" rx="10" fill="var(--con)"/><path d="M40 170h44v-30h44v-30h44v-30h44v-30h44" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linejoin="miter"/><path d="M84 170v-30M128 140v-30" stroke="var(--red)" stroke-width="2"/><text x="94" y="188" font-size="12" fill="var(--red)" font-family="Inter,sans-serif" font-weight="600">rise 125–200 mm</text><circle cx="250" cy="44" r="18" fill="#1f7a4a"/><path d="M241 44l6 6 12-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <h3>Building code</h3><p>Stair rise and run, guard heights, egress windows and smoke alarms under Ontario's 2024 code. Each detail is re-checked as you change it.</p></div>
+    <div><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" rx="10" fill="var(--con)"/><path d="M80 170V100l70-48 70 48v70z" fill="var(--ink)"/><path d="M80 100l70-48 70 48" fill="none" stroke="var(--red)" stroke-width="5"/><g fill="var(--con)"><rect x="100" y="116" width="22" height="26"/><rect x="178" y="116" width="22" height="26"/><rect x="138" y="132" width="24" height="38"/></g><g stroke="var(--con)" stroke-width="1" opacity=".5"><path d="M80 150h140M80 130h140M80 110h140"/></g></svg>
+      <h3>Design guidelines</h3><p>Heritage districts limit roof forms, cladding and style. Setback changes only what the district requires.</p></div>
+  </div>
+</div></section>
+
+<style>
+#adapt{background:var(--night);color:var(--paper);padding:120px 0}
+#adapt .lede{color:#bdb9b1}
+.ad{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;margin-top:56px;align-items:center}
+@media(max-width:860px){.ad{grid-template-columns:minmax(0,1fr)}}
+.ad svg{width:100%;display:block;background:#1a1a19;border-radius:14px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+.read b{display:block;font:850 clamp(34px,4vw,52px) Archivo,sans-serif;font-stretch:110%;line-height:1}
+.read span{color:#bdb9b1;font-size:14px}
+.slider{grid-column:1/-1;margin-top:10px}
+.slider label{display:flex;justify-content:space-between;font-size:14px;color:#bdb9b1;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+</style>
+<section id="adapt"><div class="wrap">
+  <h2>Your plan, adapted.<br>Not redrawn.</h2>
+  <p class="lede">Drag to fit this plan to a 15 × 36 m lot in Niagara-on-the-Lake's Old Town. The rooms keep their layout. Only the outside dimensions change, and only as much as the bylaw requires.</p>
+  <div class="ad">
+    <svg id="plan" viewBox="0 0 640 520" role="img" aria-label="Floor plan being scaled to fit within the lot's setbacks"></svg>
+    <div class="read">
+      <div><b id="rw"></b><span>Width</span></div>
+      <div><b id="rd"></b><span>Depth</span></div>
+      <div><b id="rc"></b><span>Lot coverage (max 33%)</span></div>
+      <div><b id="rv" style="color:var(--red)"></b><span>Zoning rules failing</span></div>
+      <div class="slider"><label for="fit"><span>As drawn</span><span>Fitted</span></label><input id="fit" type="range" min="0" max="100" value="0"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#cost{padding:120px 0}
+.cg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;margin-top:56px;align-items:end}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
+.big{font:850 clamp(64px,10vw,140px) Archivo,sans-serif;font-stretch:112%;line-height:.9;color:var(--red)}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:12px 0}
+.bars span{font-weight:600}.bars em{font-style:normal;font:700 17px Archivo,sans-serif}
+.bars i{grid-column:1/-1;height:14px;background:var(--ink);border-radius:2px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bars.in i{transform:scaleX(var(--w))}
+.bars div:first-child i{background:var(--red)}
+</style>
+<section id="cost"><div class="wrap">
+  <h2>Know the cost before you draw the second line.</h2>
+  <p class="lede">Quantities come straight from the fitted design. Prices are adjusted for the region, so a change to the cladding or the roof shows up in the budget at once.</p>
+  <div class="cg">
+    <div><div class="big">$223k</div><p class="note" style="margin-top:14px">Example estimate: a 2-storey, 355 m² brick house in Niagara-on-the-Lake, materials only. Sample unit prices.</p></div>
+    <div class="bars" id="bars"></div>
+  </div>
+</div></section>
+
+<style>
+#coverage{background:var(--con);padding:120px 0}
+.map{margin-top:48px}
+.map svg{width:100%;display:block}
+.cov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.cov{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="coverage"><div class="wrap cov">
+  <div>
+    <h2>Six towns live.<br>Every town next.</h2>
+    <p class="lede">Each municipality's base zone is checked against its bylaw text. Any town can be added in minutes: enter its setbacks, height and coverage once, and every design on Setback can be checked against it.</p>
+  </div>
+  <div class="map"><svg id="map" viewBox="0 0 620 380" role="img" aria-label="Line diagram of covered Ontario municipalities from Sarnia to Niagara-on-the-Lake"></svg></div>
+</div></section>
+
+<style>
+#app{background:var(--red);color:#fff;padding:140px 0 120px;text-align:center}
+#app h2{font-size:clamp(48px,9vw,128px);font-stretch:118%}
+#app p{color:#ffe1dc;max-width:46ch;margin:22px auto 0;font-size:19px}
+#app .cta{background:#fff;color:var(--red);margin-top:40px}
+footer{background:var(--night);color:#bdb9b1;padding:40px 0 56px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+<section id="app"><div class="wrap">
+  <h2>Fit it first.</h2>
+  <p>Open Setback, pick your lot and drop in a plan. You'll see what fits before anyone at city hall does.</p>
+  <a class="cta" href="app/">Open the app<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div></section>
+<footer><div class="wrap"><span>Setback · Ontario</span><span>Zoning figures come from each municipality's base bylaw. They are not legal advice. Confirm your lot with the zoning office.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t, cl=v=>Math.max(0,Math.min(1,v)), ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+
+// marquee
+const towns=['Toronto','Hamilton','St. Catharines','Niagara Falls','Niagara-on-the-Lake','Sarnia','Your town next'];
+$('mq').innerHTML=[...towns,...towns].map(t=>`<span>${t}</span>`).join('');
+
+// floor plan drawn at x,y,w,h (metres → px via k)
+function plan(x,y,w,h,col,wall){
+ const sw=wall||5;
+ return `<g fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="miter">
+ <rect x="${x}" y="${y}" width="${w}" height="${h}"/>
+ <path d="M${x+w*.42} ${y}V${y+h*.55}M${x} ${y+h*.55}H${x+w*.3}M${x+w*.38} ${y+h*.55}H${x+w}M${x+w*.42} ${y+h*.28}H${x+w*.62}M${x+w*.72} ${y+h*.28}H${x+w}M${x+w*.65} ${y+h*.55}V${y+h}" stroke-width="${sw*.55}"/></g>
+ <g fill="${col}" font-family="Inter,sans-serif" font-size="${Math.max(9,w*.045)}" opacity=".75"><text x="${x+w*.21}" y="${y+h*.3}" text-anchor="middle">Living</text><text x="${x+w*.71}" y="${y+h*.16}" text-anchor="middle">Kitchen</text><text x="${x+w*.71}" y="${y+h*.43}" text-anchor="middle">Dining</text><text x="${x+w*.32}" y="${y+h*.8}" text-anchor="middle">Bedroom</text><text x="${x+w*.83}" y="${y+h*.8}" text-anchor="middle">Bath</text></g>`;
+}
+
+// scroll story
+const st=$('st'),steps=[...document.querySelectorAll('.step')],how=$('how');
+function story(p){
+ // lot 15 × 36 m, NOTL: front 7.5, rear 7.5, side 1.22 → envelope 12.56 × 21
+ const k=14.5,ox=300-15*k/2,oy=40,L=36*k;
+ const Y=m=>oy+L-m*k; // street at bottom
+ const envA=ease(cl((p-.3)/.2)),fitT=ease(cl((p-.62)/.28));
+ const w=lerp(14.2,12,fitT),d=lerp(23,14.8,fitT),bx=7.5-w/2,ok=fitT>.98;
+ const col=ok?'var(--ink)':'#e2361f';
+ const rules=[['Side setbacks',.36],['Rear yard',.42],['Lot coverage',.48],['Roof form',.54]];
+ st.innerHTML=`<rect x="${ox}" y="${oy}" width="${15*k}" height="${L}" fill="var(--con)" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="${ox+1.22*k}" y="${Y(7.5+21)}" width="${12.56*k}" height="${21*k}" fill="#e2361f" fill-opacity="${.08*envA}" stroke="#e2361f" stroke-width="2" stroke-dasharray="8 6" opacity="${envA}"/>
+ ${plan(ox+bx*k,Y(7.5+d),w*k,d*k,col,4)}
+ <line x1="0" x2="600" y1="${oy+L+14}" y2="${oy+L+14}" stroke="var(--ink)" opacity=".3"/>
+ <text x="${ox+7.5*k}" y="${oy+L+34}" text-anchor="middle" font-size="13" fill="var(--mute)" font-family="Inter,sans-serif">street</text>
+ <g font-family="Inter,sans-serif" font-size="13" opacity="${envA}">${rules.map((r,i)=>{const pass=fitT>.98||(i===3);const y=70+i*30;return`<circle cx="${ox+15*k+28}" cy="${y-4}" r="9" fill="${pass?'#1f7a4a':'#e2361f'}"/><text x="${ox+15*k+44}" y="${y}" fill="var(--ink)">${r[0]}</text>`}).join('')}</g>
+ <text x="${ox-16}" y="${Y(7.5+d/2)}" text-anchor="end" font-size="14" font-weight="700" fill="${col}" font-family="Archivo,Inter,sans-serif">${w.toFixed(1)} × ${d.toFixed(1)} m</text>`;
+ const s=p<.3?0:p<.6?1:2;steps.forEach((e,i)=>e.classList.toggle('on',i===s));
+ [0,1,2].forEach(i=>$('p'+i).style.setProperty('--p',cl(p*3-i)));
+}
+function onScroll(){const r=how.getBoundingClientRect(),tot=how.offsetHeight-innerHeight;story(RM?1:cl(-r.top/tot))}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+onScroll();
+
+// adapt slider
+const P=$('plan');
+function adapt(t){
+ const lot=[15,36],k=12.5,ox=320-15*k/2,oy=20,Y=m=>oy+36*k-m*k;
+ const w=lerp(14.2,12,t),d=lerp(23,14.8,t),bx=7.5-w/2;
+ const cov=w*d/(15*36),fails=(w>12.56?1:0)+(36-7.5-d<7.5?1:0)+(cov>.33?1:0);
+ const col=fails?'#e2361f':'#f3f1ec';
+ P.innerHTML=`<rect x="${ox}" y="${oy}" width="${15*k}" height="${36*k}" fill="none" stroke="#f3f1ec" stroke-width="2" opacity=".6"/>
+ <rect x="${ox+1.22*k}" y="${Y(28.5)}" width="${12.56*k}" height="${21*k}" fill="#e2361f" fill-opacity=".08" stroke="#e2361f" stroke-width="2" stroke-dasharray="8 6"/>
+ ${plan(ox+bx*k,Y(7.5+d),w*k,d*k,col,4)}
+ <text x="${ox+15*k+14}" y="${Y(18)}" font-size="13" fill="#bdb9b1" font-family="Inter,sans-serif">envelope</text>
+ <text x="${ox+15*k+14}" y="${Y(18)+18}" font-size="13" fill="#bdb9b1" font-family="Inter,sans-serif">12.6 × 21 m</text>`;
+ $('rw').textContent=w.toFixed(1)+' m';$('rd').textContent=d.toFixed(1)+' m';$('rc').textContent=Math.round(cov*100)+'%';
+ $('rv').textContent=fails;$('rv').style.color=fails?'var(--red)':'#5fcf92';
+}
+$('fit').addEventListener('input',e=>adapt(ease(e.target.value/100)));adapt(0);
+
+// cost bars (example: 12 × 14.8 m, 2 storeys, brick, gable, NOTL ×1.06)
+const fp=12*14.8,g=fp*2,per=2*(12+14.8),m=1.06,$f=v=>'$'+Math.round(v/1000)+'k';
+const C=[['Exterior cladding, brick',per*6.5*.82*165],['Framing and sheathing',g*96],['Windows and doors',Math.round(per/3.2)*2*1450],['Concrete foundation',(per*.25*1.4+fp*.1)*290],['Drywall and finish',g*3.1*31],['Insulation',g*1.6*36],['Roofing',fp*1.22*68]].map(r=>[r[0],r[1]*m]).sort((a,b)=>b[1]-a[1]);
+$('bars').innerHTML=C.map(r=>`<div><span>${r[0]}</span><em>${$f(r[1])}</em><i style="--w:${(r[1]/C[0][1]).toFixed(3)}"></i></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});io.observe($('bars'));
+
+// coverage line map (diagrammatic, not to scale)
+const S=[['Sarnia',50,190,0,-24,'start'],['Hamilton',340,190,-14,-22,'end'],['Toronto',450,80,18,6,'start'],['St. Catharines',400,250,14,38,'end'],['Niagara Falls',520,250,-14,38,'start'],['Niagara-on-the-Lake',520,150,0,-24,'middle']];
+$('map').innerHTML=`<g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M50 190H340L450 80" stroke="var(--ink)"/><path d="M340 190L400 250H520V150" stroke="#e2361f"/></g>`+
+ S.map(t=>`<circle cx="${t[1]}" cy="${t[2]}" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><text x="${t[1]+t[3]}" y="${t[2]+t[4]}" text-anchor="${t[5]}" font-size="17" font-weight="800" fill="var(--ink)" font-family="Archivo,Inter,sans-serif">${t[0]}</text>`).join('')+
+ `<circle cx="62" cy="330" r="10" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 4"/><text x="82" y="336" font-size="15" fill="var(--mute)" font-family="Inter,sans-serif">Next: any town you add</text><text x="610" y="372" text-anchor="end" font-size="12" fill="var(--mute)" font-family="Inter,sans-serif">Diagram, not to scale</text>`;
+}
+</script>
+</body>
+</html>

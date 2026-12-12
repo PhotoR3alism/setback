@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setback</title>
+<meta name="description" content="Pick a municipality and lot, enter a house design or upload a floor plan, and Setback checks it against local zoning bylaws and the Ontario Building Code, fits it to the lot and estimates material costs.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f0ec);--mute:light-dark(#5d5d5d,#a9a7a2);--con:light-dark(#ecebe7,#1f1f1e);--con2:light-dark(#d9d7d1,#2c2c2a);--red:#e2361f;--ok:light-dark(#1f7a4a,#5fcf92);--line:light-dark(#141414,#f2f0ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.lede{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.note{font-size:13px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button{font:600 16px Inter,sans-serif;cursor:pointer;border:0;border-radius:6px;min-height:48px;padding:0 22px;background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px Archivo,sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:22px;overflow-x:auto;margin-left:auto;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap;padding:8px 0}
+nav a:hover{color:var(--red)}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="8" width="14" height="12" fill="#e2361f"/></svg>Setback</a>
+  <nav aria-label="Sections"><a href="#site">Site</a><a href="#code">Code check</a><a href="#details">Details</a><a href="#cost">Materials</a><a href="#team">Architects</a><a href="#add">Add a region</a></nav>
+</div></header>
+
+<style>
+#site{padding-top:40px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.form{margin-top:26px;display:grid;gap:22px}
+.grp h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;margin-bottom:8px;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px 18px}
+label{display:block;font-size:13px;color:var(--mute)}
+input,select{display:block;width:100%;font:500 16px Inter,sans-serif;color:var(--ink);background:var(--con);border:0;border-bottom:2px solid var(--ink);border-radius:4px 4px 0 0;padding:10px;min-height:44px;margin-top:4px}
+.act{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.verdict{font:700 18px Archivo,sans-serif}
+.up{display:flex;align-items:center;gap:12px;background:var(--con);border-radius:6px;padding:12px 14px;min-height:48px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.up:hover{background:var(--con2)}.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#df:focus-visible+.note{outline:3px solid var(--red)}
+.plan{background:var(--con);border-radius:10px;padding:18px}
+.plan svg{display:block;width:100%}
+.plan .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.stats div b{display:block;font:800 clamp(22px,3vw,30px) Archivo,sans-serif}
+.stats div span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="site"><div class="wrap hero">
+  <div>
+    <h1>Fit any design to any lot's bylaws.</h1>
+    <p class="lede">Choose the municipality, enter the lot and your design. Setback draws the buildable envelope, checks zoning and building code, and reshapes the design to comply.</p>
+    <form class="form" id="f">
+      <div class="grp"><h3>Site</h3>
+        <div class="row">
+          <label style="grid-column:1/-1">Municipality and zone<select id="j"></select></label>
+          <label>Lot frontage (m)<input id="lw" type="number" step="0.1" value="15"></label>
+          <label>Lot depth (m)<input id="ld" type="number" step="0.1" value="36"></label>
+        </div></div>
+      <div class="grp"><h3>Drawing</h3>
+        <label class="up" for="df"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z" fill="currentColor" opacity=".18"/><path d="M5 3h9l5 5v13H5zM14 3v5h5M12 18v-7M9 14l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="dn">Upload a floor plan (DXF, PDF or image)</span></label>
+        <input id="df" type="file" accept=".dxf,.pdf,image/png,image/jpeg,image/webp" class="vh">
+        <p class="note" id="dinfo">A DXF sets the footprint from its real dimensions. For a PDF or image, enter the true width below and the depth follows its proportions.</p></div>
+      <div class="grp"><h3>Your design</h3>
+        <div class="row">
+          <label>Width (m)<input id="bw" type="number" step="0.1" value="13.5"></label>
+          <label>Depth (m)<input id="bd" type="number" step="0.1" value="17"></label>
+          <label>Height (m)<input id="bh" type="number" step="0.1" value="11.2"></label>
+          <label>Storeys<input id="bs" type="number" step="1" value="3"></label>
+          <label>Roof<select id="br"><option value="flat">Flat</option><option value="gable">Gable</option><option value="hip">Hip</option></select></label>
+          <label>Cladding<select id="bc"><option>stucco</option><option>brick</option><option>stone</option><option>wood</option><option>fibre cement</option></select></label>
+          <label>Style<select id="bst"><option>Modern</option><option>Traditional</option><option>Craftsman</option><option>Farmhouse</option></select></label>
+        </div></div>
+      <div class="act"><button type="button" id="fit">Fit design to bylaws</button><span class="verdict" id="vd"></span></div>
+      <p class="note" id="undo" hidden><a href="#" id="und" style="color:var(--red)">Undo the fit</a></p>
+    </form>
+  </div>
+  <div>
+    <div class="plan"><svg id="plan" height="420" role="img" aria-label="Site plan showing lot, buildable envelope and building footprint"></svg>
+      <div class="cap"><span id="pcap"></span><span class="note">Site plan · street at bottom</span></div></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</div></section>
+
+<style>
+#code{background:var(--ink);color:var(--bg)}
+#code .lede,#code .note{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.cgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:32px}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.rules{width:100%;border-collapse:collapse;font-size:15px}
+.rules th{text-align:left;font-weight:500;font-size:13px;padding:8px 6px;color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.rules td{padding:12px 6px;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);vertical-align:top}
+.rules td:first-child{width:34px}
+.rules small{display:block;font-size:13px;color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.ic{width:24px;height:24px;display:block}
+.elev{background:color-mix(in srgb,var(--bg) 8%,transparent);border-radius:10px;padding:18px}
+.elev svg{display:block;width:100%}
+</style>
+<section id="code"><div class="wrap">
+  <h2 id="ch">Zoning check</h2>
+  <p class="lede" id="cl"></p>
+  <div class="cgrid">
+    <table class="rules stack"><thead><tr><th></th><th>Rule</th><th>Allowed</th><th>Design</th></tr></thead><tbody id="rt"></tbody></table>
+    <div><div class="elev"><svg id="elev" height="300" role="img" aria-label="Front elevation against the height limit"></svg></div>
+      <p class="note">Front elevation. The dashed line is the maximum height for this zone.</p></div>
+  </div>
+  <p class="note" style="margin-top:24px">Zoning limits come from each municipality’s base zone text, checked December 2026. Site-specific exceptions, overlay maps and minor variances can change them for a given lot, so confirm with the zoning office before you apply for a permit. The heritage roof, cladding and style rules are illustrative samples.</p>
+</div></section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;margin-top:32px}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.drow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--con2)}
+.drow b{font-weight:600}
+.drow small{display:block;color:var(--mute);font-size:13px}
+.drow .v{font:700 16px Archivo,sans-serif;text-align:right;white-space:nowrap}
+.stair{background:var(--con);border-radius:10px;padding:16px;margin-top:18px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);margin-top:6px}
+.chk input{width:22px;height:22px;min-height:0;margin:0}
+</style>
+<section id="details"><div class="wrap">
+  <h2>Every detail, checked against the building code</h2>
+  <p class="lede">Part 9 of the Ontario Building Code applies in every Ontario municipality, under the local zoning layer. Change a dimension and it's re-checked as you type.</p>
+  <div class="dgrid">
+    <div class="row" style="align-content:start">
+      <label>Stair rise (mm)<input id="sr" type="number" value="195"></label>
+      <label>Stair run (mm)<input id="sn" type="number" value="240"></label>
+      <label>Stair width (mm)<input id="sw" type="number" value="900"></label>
+      <label>Interior guard (mm)<input id="gi" type="number" value="900"></label>
+      <label>Deck height (m)<input id="dh" type="number" step="0.1" value="2.1"></label>
+      <label>Deck guard (mm)<input id="ge" type="number" value="900"></label>
+      <label>Bedroom window opening (m²)<input id="wo" type="number" step="0.01" value="0.38"></label>
+      <label>Smallest opening side (mm)<input id="wm" type="number" value="400"></label>
+      <label class="chk" style="grid-column:1/-1"><input id="sa" type="checkbox" checked>Smoke alarm on every storey</label>
+      <div class="stair" style="grid-column:1/-1"><svg id="stair" width="100%" height="150" role="img" aria-label="Stair section"></svg></div>
+    </div>
+    <div id="dl"></div>
+  </div>
+</div></section>
+
+<style>
+#cost{background:var(--con)}
+.cost{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;margin-top:28px;align-items:start}
+@media(max-width:900px){.cost{grid-template-columns:minmax(0,1fr)}}
+.total b{display:block;font:800 clamp(40px,6vw,64px) Archivo,sans-serif;line-height:1}
+.total span{color:var(--mute)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0}
+.bar .t{font-weight:600}.bar .t small{font-weight:400;color:var(--mute);margin-left:6px}
+.bar .a{font:700 16px Archivo,sans-serif;text-align:right}
+.bar i{grid-column:1/-1;height:12px;background:var(--ink);border-radius:2px;display:block;transition:width .4s}
+.bar:first-child i{background:var(--red)}
+</style>
+<section id="cost"><div class="wrap">
+  <h2>Materials, priced for the region</h2>
+  <p class="lede">Quantities come from the fitted design. Unit prices are adjusted for local market conditions.</p>
+  <div class="cost">
+    <div class="total"><span>Estimated materials</span><b id="tot"></b><span id="tsq"></span>
+      <p class="note">Sample unit prices in CAD, December 2026. Materials only, before labour, permits and HST. Replace them with your supplier quotes.</p></div>
+    <div id="bars"></div>
+  </div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:32px}
+.arch{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+.mono{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 20px Archivo,sans-serif;color:#fff}
+.arch h3{font-size:20px}
+.arch p{margin:4px 0;font-size:15px;color:var(--mute)}
+.fitm{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:8px}
+.fitm i{flex:1;height:6px;background:var(--con2);border-radius:3px;position:relative;overflow:hidden}
+.fitm i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--red)}
+</style>
+<section id="team"><div class="wrap">
+  <h2 id="th">Architects who build here</h2>
+  <p class="lede">Ranked by how closely their work matches your style and their experience with this municipality's approvals.</p>
+  <p class="note">These firms and their details are invented for the demo.</p>
+  <div class="team" id="tm"></div>
+</div></section>
+
+<style>
+#add{border-top:2px solid var(--ink)}
+.addg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-top:28px}
+@media(max-width:900px){.addg{grid-template-columns:minmax(0,1fr)}}
+#msg{font-weight:600;color:var(--ok)}
+</style>
+<section id="add"><div class="wrap">
+  <h2>Add a region</h2>
+  <div class="addg">
+    <p class="lede" style="margin:0">Any town or zone can be added. Enter its bylaw limits once and every design on the platform can be checked against it. Its prices follow the regional cost factor you set.</p>
+    <form id="af" class="form" style="margin:0">
+      <div class="row">
+        <label style="grid-column:1/-1">Municipality<input id="an" required placeholder="Grimsby"></label>
+        <label>Zone<input id="az" placeholder="R2"></label>
+        <label>Bylaw<input id="ab" placeholder="By-law 14-45"></label>
+        <label>Front setback (m)<input id="af1" type="number" step="0.1" value="6"></label>
+        <label>Side setback (m)<input id="af2" type="number" step="0.1" value="1.2"></label>
+        <label>Rear setback (m)<input id="af3" type="number" step="0.1" value="7.5"></label>
+        <label>Max height (m)<input id="af4" type="number" step="0.1" value="10"></label>
+        <label>Lot coverage (%)<input id="af5" type="number" value="40"></label>
+        <label>Cost factor<input id="af6" type="number" step="0.01" value="1"></label>
+      </div>
+      <div class="act"><button type="submit">Add region</button><span id="msg"></span></div>
+    </form>
+  </div>
+</div></section>
+
+<footer class="wrap" style="padding:28px 20px 48px"><p class="note">Setback prototype. Code references are to Ontario's 2024 Building Code (O. Reg. 163/24, in force January 1, 2025). Zoning figures are taken from the base bylaw text for each zone. They are not legal advice.</p></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALLR=['flat','gable','hip'],ALLC=['brick','stone','wood','fibre cement','stucco'];
+// Verified against each bylaw's base zone text, December 2026. Site-specific exceptions and overlay maps can override these.
+const TOR_SIDE=f=>f<6?.6:f<12?.9:f<15?1.2:f<18?1.5:f<24?1.8:f<30?2.4:3;
+const J={
+ notl:{name:'Niagara-on-the-Lake',zone:'ER, Old Town established residential',bylaw:'By-law 4316-09, s. 7.1.2',front:7.5,side:1.22,rear:7.5,height:10,storeys:null,cov:.33,land:.3,minFront:null,roofs:['gable','hip'],clad:['brick','wood'],styles:['Traditional','Craftsman','Farmhouse'],heritage:true,mult:1.06},
+ toronto:{name:'Toronto',zone:'RD, residential detached',bylaw:'By-law 569-2013, s. 10.20',front:6,sideF:'toronto',rearF:'toronto',height:10,storeys:null,cov:null,depthMax:19,land:null,minFront:null,roofs:ALLR,clad:ALLC,mult:1.12,note:'Height, storeys, coverage and FSI can be set lower by Toronto’s overlay maps for your lot.'},
+ niagaraFalls:{name:'Niagara Falls',zone:'R1C, single family',bylaw:'By-law 79-200, s. 7.3.2',front:6,side:1.2,rear:7.5,height:10,storeys:null,cov:.45,land:null,minFront:15,roofs:ALLR,clad:ALLC,mult:.97},
+ stCath:{name:'St. Catharines',zone:'R1, low density suburban',bylaw:'By-law 2013-283, Table 5.3',front:6,sideF:'stcath',rear:7.5,height:10,storeys:null,cov:.45,land:.35,minFront:16.5,roofs:ALLR,clad:ALLC,mult:.98},
+ hamilton:{name:'Hamilton',zone:'R1, low density',bylaw:'By-law 05-200, s. 15.1.2.1',front:4,side:1.2,rear:7.5,height:10.5,storeys:null,cov:null,land:.3,minFront:12,roofs:ALLR,clad:ALLC,mult:1},
+ sarnia:{name:'Sarnia',zone:'UR1, urban residential',bylaw:'By-law 85 of 2002, s. 7.2.1',front:6,sides:[1.2,2.4],rear:7.5,height:12,storeys:null,cov:.35,land:.4,minFront:15,roofs:ALLR,clad:ALLC,mult:.92,note:'Both side yards drop to 1.2 m with an attached garage. The coverage limit rises to 40% for bungalows.'}
+};
+try{const s=JSON.parse(localStorage.getItem('setback-regions')||'{}');for(const[k,v] of Object.entries(s)){if(v.cov>1)v.cov/=100;J[k]=v}}catch(e){}
+// side setbacks [left,right] and rear for a given state
+function sides(s){const j=s.j;if(j.sides)return j.sides;let v=j.side;if(j.sideF==='toronto')v=TOR_SIDE(s.lw);if(j.sideF==='stcath')v=s.bh>7?2:1.2;return[v,v]}
+function rear(s){const j=s.j;return j.rearF==='toronto'?Math.max(7.5,.25*s.ld):j.rear}
+
+const ids=['lw','ld','bw','bd','bh','bs','br','bc','bst'];
+const DRAW={url:null,aspect:null,w0:null,d0:null,name:''};
+function dxf(text){
+ const L=text.split(/\r?\n/).map(x=>x.trim());const pairs=[];for(let i=0;i+1<L.length;i+=2)pairs.push([+L[i],L[i+1]]);
+ let units=0;for(let i=0;i<pairs.length;i++)if(pairs[i][1]==='$INSUNITS'&&pairs[i+1])units=+pairs[i+1][1];
+ const segs=[];let ent=null,pts=[],cur={},closed=false;let inE=false;
+ const flush=()=>{if(ent==='LWPOLYLINE'&&pts.length>1){if(closed)pts.push(pts[0]);segs.push(pts)}if(ent==='LINE'&&cur[10]!=null&&cur[11]!=null)segs.push([[cur[10],cur[20]],[cur[11],cur[21]]]);pts=[];cur={};closed=false};
+ for(const[c,v] of pairs){
+  if(c===2&&v==='ENTITIES')inE=true;
+  if(!inE)continue;
+  if(c===0){flush();ent=v;if(v==='ENDSEC')break;continue}
+  if(ent==='LWPOLYLINE'){if(c===10)pts.push([+v,0]);else if(c===20&&pts.length)pts[pts.length-1][1]=+v;else if(c===70)closed=(+v&1)===1}
+  else if(ent==='LINE'){if([10,20,11,21].includes(c))cur[c]=+v}
+ }
+ flush();
+ const all=segs.flat();if(!all.length)throw new Error('No lines or polylines found');
+ const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const toM={1:.0254,2:.3048,4:.001,5:.01,6:1}[units]||null;
+ const w=x1-x0,h=y1-y0;
+ const sw=Math.max(w,h)/300;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${-y1} ${w} ${h}" preserveAspectRatio="none"><rect x="${x0}" y="${-y1}" width="${w}" height="${h}" fill="#f4f2ee"/>${segs.map(p=>`<polyline points="${p.map(q=>q[0]+','+(-q[1])).join(' ')}" fill="none" stroke="#141414" stroke-width="${sw}"/>`).join('')}</svg>`;
+ return{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),w:toM?w*toM:null,h:toM?h*toM:null,raw:[w,h],units}
+}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function pdfToImg(file){
+ const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+ if(!window.pdfjsLib){$('dinfo').textContent='Loading the PDF reader…';await loadScript(B+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js'}
+ const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pg=await doc.getPage(1),vp=pg.getViewport({scale:2});
+ const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+ return{url:c.toDataURL('image/jpeg',.85),ar:vp.height/vp.width}
+}
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+$('df').addEventListener('change',async()=>{
+ const f=$('df').files[0];if(!f)return;
+ const ext=f.name.split('.').pop().toLowerCase();
+ $('dn').textContent=f.name;DRAW.name=f.name;
+ try{
+  if(ext==='dxf'){
+   const d=dxf(await f.text());DRAW.url=d.url;DRAW.aspect=d.raw[1]/d.raw[0];
+   if(d.w){$('bw').value=d.w.toFixed(1);$('bd').value=d.h.toFixed(1);$('dinfo').textContent=`Read ${d.w.toFixed(1)} × ${d.h.toFixed(1)} m from the drawing's own units.`}
+   else{$('bd').value=(+$('bw').value*DRAW.aspect).toFixed(1);$('dinfo').textContent='The file has no units set. Enter its true width and the depth follows.'}
+  }else{
+   const r=ext==='pdf'?await pdfToImg(f):await new Promise(async ok=>{const u=await readURL(f),im=new Image();im.onload=()=>ok({url:u,ar:im.naturalHeight/im.naturalWidth});im.src=u});
+   DRAW.url=r.url;DRAW.aspect=r.ar;$('bd').value=(+$('bw').value*r.ar).toFixed(1);
+   $('dinfo').textContent='Now enter the true width of the building. The depth follows the drawing’s proportions.';
+  }
+  DRAW.w0=+$('bw').value;DRAW.d0=+$('bd').value;render();
+ }catch(err){$('dinfo').textContent='Couldn’t read that file: '+(err.message||'unknown error')}
+});
+$('bw').addEventListener('input',()=>{if(DRAW.aspect&&!prev){$('bd').value=(+$('bw').value*DRAW.aspect).toFixed(1);DRAW.w0=+$('bw').value;DRAW.d0=+$('bd').value}});
+let prev=null;
+function fillJ(sel){$('j').innerHTML=Object.entries(J).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name)} · ${esc(v.zone)}</option>`).join('');if(sel)$('j').value=sel}
+fillJ('notl');
+
+const S=()=>{const o={j:J[$('j').value]};for(const i of ids)o[i]=$(i).type==='number'?+$(i).value||0:$(i).value;return o};
+
+const DRIVE=18; // assumed 3 × 6 m driveway for the landscaped estimate
+function env(s){const j=s.j,[l,r]=sides(s),rr=rear(s);let d=Math.max(0,s.ld-j.front-rr);if(j.depthMax)d=Math.min(d,j.depthMax);return{x:l,y:j.front,w:Math.max(0,s.lw-l-r),d,l,r,rr}}
+
+function checks(s){
+ const j=s.j,e=env(s),lot=s.lw*s.ld,fp=s.bw*s.bd,r=[];
+ const f=(v)=>(+v).toFixed(2).replace(/\.?0+$/,'');
+ const bx=e.l+(e.w-s.bw)/2;
+ if(j.minFront)r.push({rule:'Lot frontage',a:`≥ ${f(j.minFront)} m`,v:`${f(s.lw)} m`,ok:s.lw>=j.minFront,cite:j.bylaw+' · existing undersized lots may be exempt'});
+ r.push({rule:'Front setback',a:`≥ ${f(j.front)} m`,v:`${f(j.front)} m`,ok:true,cite:j.bylaw});
+ r.push({rule:'Side setbacks',a:e.l===e.r?`≥ ${f(e.l)} m each side`:`≥ ${f(e.l)} m and ${f(e.r)} m`,v:`${f(Math.max(0,bx))} m / ${f(Math.max(0,s.lw-bx-s.bw))} m`,ok:s.bw<=e.w+1e-6,cite:j.bylaw+(j.sideF==='toronto'?', set by lot frontage':j.sideF==='stcath'?', 2 m where the building is over 7 m tall':'')});
+ r.push({rule:'Rear yard',a:`≥ ${f(e.rr)} m`+(j.rearF?' (7.5 m or 25% of depth)':''),v:`${f(s.ld-j.front-s.bd)} m`,ok:s.ld-j.front-s.bd>=e.rr-1e-6,cite:j.bylaw});
+ if(j.depthMax)r.push({rule:'Building depth',a:`≤ ${j.depthMax} m`,v:`${f(s.bd)} m`,ok:s.bd<=j.depthMax+1e-6,cite:j.bylaw+', lots up to 18 m frontage'});
+ if(j.cov)r.push({rule:'Lot coverage',a:`≤ ${Math.round(j.cov*100)}%`,v:`${Math.round(fp/lot*100)}%`,ok:fp<=j.cov*lot+1e-6,cite:j.bylaw});
+ if(j.land){const la=(lot-fp-DRIVE)/lot;r.push({rule:'Landscaped open space',a:`≥ ${Math.round(j.land*100)}%`,v:`${Math.round(la*100)}% est.`,ok:la>=j.land,cite:j.bylaw+' · estimate assumes a 3 × 6 m driveway'})}
+ r.push({rule:'Building height',a:`≤ ${f(j.height)} m`,v:`${f(s.bh)} m`,ok:s.bh<=j.height+1e-6,cite:j.bylaw});
+ if(j.storeys)r.push({rule:'Storeys',a:`≤ ${j.storeys}`,v:`${s.bs}`,ok:s.bs<=j.storeys,cite:j.bylaw});
+ const G='Heritage district design guideline (sample rule)';
+ if(j.heritage){
+  r.push({rule:'Roof form',a:j.roofs.join(', '),v:s.br,ok:j.roofs.includes(s.br),cite:G});
+  r.push({rule:'Exterior cladding',a:j.clad.join(', '),v:s.bc,ok:j.clad.includes(s.bc),cite:G});
+  r.push({rule:'Architectural style',a:j.styles.join(', '),v:s.bst,ok:j.styles.includes(s.bst),cite:G});
+ }
+ return r;
+}
+
+function fit(){
+ const s=S(),j=s.j,lot=s.lw*s.ld;
+ prev=ids.map(i=>$(i).value);
+ let h=Math.min(s.bh,j.height);
+ const e=env({...s,bh:h});
+ let w=Math.min(s.bw,e.w),d=Math.min(s.bd,e.d);
+ let st=j.storeys?Math.min(s.bs,j.storeys):s.bs;
+ let cap=Infinity;
+ if(j.cov)cap=j.cov*lot;
+ if(j.land)cap=Math.min(cap,lot*(1-j.land)-DRIVE);
+ if(w*d>cap){d=Math.max(6,cap/w);if(w*d>cap)w=cap/d}
+ st=Math.min(st,Math.max(1,Math.floor(h/3)));
+ const set=(i,v)=>$(i).value=v;
+ set('bw',(Math.floor(w*10)/10).toFixed(1));set('bd',(Math.floor(d*10)/10).toFixed(1));set('bh',(Math.floor(h*10)/10).toFixed(1));set('bs',st);
+ if(!j.roofs.includes(s.br))set('br',j.roofs.includes('gable')?'gable':j.roofs[0]);
+ if(!j.clad.includes(s.bc))set('bc',j.clad[0]);
+ if(j.styles&&!j.styles.includes(s.bst))set('bst',j.styles[0]);
+ $('undo').hidden=false;render();
+}
+$('fit').onclick=fit;
+$('und').onclick=e=>{e.preventDefault();if(prev){ids.forEach((i,k)=>$(i).value=prev[k]);prev=null;$('undo').hidden=true;render()}};
+
+const ICO={ok:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',no:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e2361f"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+
+function drawPlan(s){
+ const svg=$('plan'),W=svg.clientWidth||600,H=420,e=env(s),pad=34;
+ const k=Math.min((W-pad*2)/s.lw,(H-pad*2)/s.ld),ox=(W-s.lw*k)/2,oy=pad;
+ const X=v=>ox+v*k,Y=v=>oy+(s.ld-v)*k; // street at bottom: y measured from street
+ const bx=e.l+(e.w-s.bw)/2,by=s.j.front;
+ const inside=s.bw<=e.w+1e-6&&s.bd<=e.d+1e-6;
+ const img=DRAW.url?`<image href="${DRAW.url}" x="${X(bx)}" y="${Y(by+s.bd)}" width="${s.bw*k}" height="${s.bd*k}" preserveAspectRatio="none" opacity=".9"/><rect x="${X(bx)}" y="${Y(by+s.bd)}" width="${s.bw*k}" height="${s.bd*k}" fill="none" stroke="${inside?'currentColor':'#e2361f'}" stroke-width="2.5"/>`:'';
+ const lbl=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="12" fill="currentColor" font-family="Inter">${esc(t)}</text>`;
+ svg.innerHTML=`<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#e2361f" stroke-width="1" opacity=".35"/></pattern></defs>
+ <rect x="${X(0)}" y="${Y(s.ld)}" width="${s.lw*k}" height="${s.ld*k}" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+ <rect x="${X(e.x)}" y="${Y(e.y+e.d)}" width="${e.w*k}" height="${e.d*k}" fill="url(#h)" stroke="#e2361f" stroke-width="1.5" stroke-dasharray="6 4"/>
+ ${img||`<rect x="${X(bx)}" y="${Y(by+s.bd)}" width="${s.bw*k}" height="${s.bd*k}" fill="${inside?'currentColor':'#e2361f'}" opacity="${inside?.88:.8}"/>
+ <text x="${X(bx+s.bw/2)}" y="${Y(by+s.bd/2)+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)" font-family="Archivo">${(s.bw*s.bd).toFixed(0)} m²</text>`}
+ <line x1="0" x2="${W}" y1="${Y(0)+16}" y2="${Y(0)+16}" stroke="currentColor" stroke-width="1" opacity=".4"/>
+ ${lbl(X(s.lw/2),Y(0)+30,'Street')}
+ ${lbl(X(s.lw/2),Y(s.ld)-10,`${s.lw} m frontage × ${s.ld} m depth`)}
+ ${lbl(X(s.lw/2),Y(0)-6,`front ${s.j.front} m`)}
+ ${lbl(X(s.lw/2),Y(s.ld)+16,`rear ${+e.rr.toFixed(2)} m`)}`;
+ $('pcap').innerHTML=`<b style="color:#e2361f">Hatched:</b> buildable envelope ${e.w.toFixed(1)} × ${e.d.toFixed(1)} m`;
+}
+
+function drawElev(s){
+ const svg=$('elev'),W=svg.clientWidth||400,H=300,j=s.j;
+ const top=Math.max(s.bh,j.height)*1.15,k=(H-50)/top,gy=H-30,mx=Math.max(s.bw,s.lw)*1.1,kx=Math.min(k,(W-40)/mx),cx=W/2;
+ const bw=s.bw*kx,bh=s.bh*kx,roof=s.br==='flat'?0:Math.min(bh*.38,3.2*kx),wall=bh-roof;
+ const x0=cx-bw/2,lim=gy-j.height*kx,over=s.bh>j.height;
+ const body=`<rect x="${x0}" y="${gy-wall}" width="${bw}" height="${wall}" fill="var(--bg)" opacity=".92"/>`+
+  (roof?`<path d="M${x0-6} ${gy-wall} L${cx} ${gy-bh} L${x0+bw+6} ${gy-wall}Z" fill="${over?'#e2361f':'var(--bg)'}"/>`:(over?`<rect x="${x0}" y="${gy-bh}" width="${bw}" height="${(s.bh-j.height)*kx}" fill="#e2361f"/>`:''));
+ let fl='';for(let i=1;i<s.bs;i++){const y=gy-wall*i/s.bs;fl+=`<line x1="${x0}" x2="${x0+bw}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="1" opacity=".5"/>`}
+ let win='';const n=Math.max(2,Math.floor(s.bw/3));for(let f=0;f<s.bs;f++)for(let i=0;i<n;i++){const ww=bw/n*.45,x=x0+bw/n*(i+.5)-ww/2,y=gy-wall*(f+1)/s.bs+wall/s.bs*.25;win+=`<rect x="${x}" y="${y}" width="${ww}" height="${wall/s.bs*.45}" fill="var(--ink)" opacity=".7"/>`}
+ svg.innerHTML=`${body}${fl}${win}<line x1="10" x2="${W-10}" y1="${gy}" y2="${gy}" stroke="currentColor" stroke-width="2"/>
+ <line x1="10" x2="${W-10}" y1="${lim}" y2="${lim}" stroke="#e2361f" stroke-width="2" stroke-dasharray="8 5"/>
+ <text x="${W-12}" y="${lim-8}" text-anchor="end" font-size="13" fill="#e2361f" font-family="Inter" font-weight="600">Max ${j.height} m</text>
+ <text x="${cx}" y="${gy+20}" text-anchor="middle" font-size="12" fill="currentColor" font-family="Inter">${s.bw} m wide · ${s.bh} m tall · ${s.br} roof</text>`;
+}
+
+function drawStair(r,n){
+ const svg=$('stair'),W=svg.clientWidth||300,H=150,k=Math.min(.12,(W-60)/(n*4)),ok=r>=125&&r<=200&&n>=255&&n<=355;
+ let p=`M20 ${H-15}`,x=20,y=H-15;for(let i=0;i<4;i++){y-=r*k;p+=` L${x} ${y}`;x+=n*k;p+=` L${x} ${y}`}
+ svg.innerHTML=`<path d="${p} L${x} ${H-15}Z" fill="${ok?'var(--ink)':'#e2361f'}"/>
+ <text x="${x+10}" y="${H-60}" font-size="13" fill="currentColor" font-family="Inter">rise ${r} mm</text>
+ <text x="${x+10}" y="${H-40}" font-size="13" fill="currentColor" font-family="Inter">run ${n} mm</text>`;
+}
+
+function details(){
+ const v=i=>+$(i).value||0,dh=v('dh');
+ const rows=[
+  ['Stair rise',`125 to 200 mm`,`${v('sr')} mm`,v('sr')>=125&&v('sr')<=200,'OBC 9.8.4.1, private stairs'],
+  ['Stair run',`255 to 355 mm`,`${v('sn')} mm`,v('sn')>=255&&v('sn')<=355,'OBC 9.8.4.1, raised from 210 mm in 2022'],
+  ['Stair width',`≥ 860 mm`,`${v('sw')} mm`,v('sw')>=860,'OBC 9.8.2.1'],
+  ['Interior guard height',`≥ 900 mm`,`${v('gi')} mm`,v('gi')>=900,'OBC 9.8.8.3'],
+  ['Deck guard height',dh>1.8?`≥ 1070 mm (deck over 1.8 m)`:`≥ 900 mm`,`${v('ge')} mm`,v('ge')>=(dh>1.8?1070:900),'OBC 9.8.8.3; guard needed over 600 mm'],
+  ['Bedroom egress window',`≥ 0.35 m², no side under 380 mm`,`${v('wo')} m², ${v('wm')} mm`,v('wo')>=.35&&v('wm')>=380,'OBC 9.9.10.1'],
+  ['Smoke alarms',`Every storey`,$('sa').checked?'Yes':'Missing',$('sa').checked,'OBC 9.10.19']
+ ];
+ const bad=rows.filter(r=>!r[3]).length;
+ $('dl').innerHTML=`<p class="verdict" style="margin:0 0 6px">${bad?`${bad} detail${bad>1?'s':''} to fix`:'All details pass'}</p>`+rows.map(r=>`<div class="drow">${r[3]?ICO.ok:ICO.no}<div><b>${r[0]}</b><small>${r[1]} · ${r[4]}</small></div><span class="v" style="color:${r[3]?'inherit':'#e2361f'}">${r[2]}</span></div>`).join('')+`<p class="note">Code values are checked against the 2024 Ontario Building Code as published. Have your designer or building department confirm them for your permit.</p>`;
+ drawStair(v('sr'),v('sn'));
+}
+
+function cost(s){
+ const fp=s.bw*s.bd,gfa=fp*s.bs,per=2*(s.bw+s.bd),m=s.j.mult;
+ const roofA=fp*(s.br==='flat'?1.05:s.br==='hip'?1.3:1.22);
+ const RP={flat:92,gable:68,hip:74},CP={brick:165,stone:240,wood:120,'fibre cement':105,stucco:95};
+ const it=[
+  ['Framing lumber & sheathing',gfa,'m² floor',96],
+  ['Exterior cladding',per*s.bh*.82,'m² wall',CP[s.bc]],
+  ['Concrete foundation & slab',per*.25*1.4+fp*.1,'m³',290],
+  ['Windows & exterior doors',Math.round(per/3.2)*s.bs,'units',1450],
+  ['Roofing',roofA,'m² roof',RP[s.br]],
+  ['Drywall & interior finish',gfa*3.1,'m²',31],
+  ['Insulation & air barrier',gfa*1.6,'m²',36]
+ ].map(r=>({n:r[0],q:r[1],u:r[2],c:r[1]*r[3]*m})).sort((a,b)=>b.c-a.c);
+ const tot=it.reduce((a,b)=>a+b.c,0),mx=it[0].c;
+ const $f=v=>'$'+Math.round(v).toLocaleString('en-CA');
+ $('tot').textContent=$f(tot);
+ $('tsq').textContent=`${$f(tot/gfa)} per m² over ${Math.round(gfa)} m² in ${s.j.name}`;
+ $('bars').innerHTML=it.map(r=>`<div class="bar"><span class="t">${r.n}<small>${Math.round(r.q).toLocaleString('en-CA')} ${r.u}</small></span><span class="a">${$f(r.c)}</span><i style="width:${(r.c/mx*100).toFixed(1)}%"></i></div>`).join('');
+ return {tot,gfa};
+}
+
+const FIRMS=[['Lakeshore Atelier','Modern','Infill and laneway homes',['#e2361f']],['Escarpment Studio','Craftsman','Timber-frame and stone',['#141414']],['Fieldhouse Architects','Farmhouse','Rural and estate lots',['#1f7a4a']],['Ward & Keel','Traditional','Heritage restoration and additions',['#0a5cff']],['Common Room Design','Modern','Small multiplex and ADUs',['#7a4b1f']],['North Shore Practice','Traditional','Custom brick residential',['#6b2a6b']]];
+function team(s){
+ const seed=[...s.j.name].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const list=FIRMS.map((f,i)=>{const style=f[1]===s.bst?45:20;const local=20+((seed*(i+3))%35);const her=s.j.styles&&f[2].includes('Heritage')?15:0;return{f,score:Math.min(98,style+local+her),proj:3+((seed+i*7)%19)}}).sort((a,b)=>b.score-a.score).slice(0,4);
+ $('th').textContent=`Architects who build in ${s.j.name}`;
+ $('tm').innerHTML=list.map(x=>`<div class="arch"><div class="mono" style="background:${x.f[3][0]}">${x.f[0].split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('')}</div><div><h3>${x.f[0]}</h3><p>${x.f[2]} · ${x.f[1]}</p><p>${x.proj} approved projects in ${esc(s.j.name)}</p><div class="fitm"><i style="--w:${x.score}%"></i><b>${x.score}% match</b></div></div></div>`).join('');
+}
+
+function render(){
+ const s=S(),r=checks(s),bad=r.filter(x=>!x.ok).length,c=cost(s);
+ const lotOnly=bad&&r.filter(x=>!x.ok).every(x=>x.rule==='Lot frontage');
+ $('vd').textContent=lotOnly?'Design fits. The lot is below minimum frontage and may need a variance':bad?`${bad} issue${bad>1?'s':''} on this lot`:'Fits this lot';
+ $('vd').style.color=bad?'#e2361f':'var(--ok)';
+ $('ch').textContent=bad?`${bad} of ${r.length} zoning rules fail in ${s.j.name}`:`Passes all ${r.length} zoning rules in ${s.j.name}`;
+ $('cl').textContent=`${s.j.zone} under ${s.j.bylaw}.`+(s.j.note?' '+s.j.note:'')+(bad?' Use “Fit design to bylaws” to resolve them automatically.':'');
+ if(DRAW.url&&DRAW.w0){const sw=s.bw/DRAW.w0,sd=s.bd/DRAW.d0;if(Math.abs(sw-1)>.005||Math.abs(sd-1)>.005)$('dinfo').textContent=`${DRAW.name} adapted to this lot: now ${Math.round(sw*100)}% of the drawn width and ${Math.round(sd*100)}% of the drawn depth.`}
+ $('rt').innerHTML=r.map(x=>`<tr><td>${x.ok?ICO.ok:ICO.no}</td><td><b>${x.rule}</b><small>${esc(x.cite)}</small></td><td>${esc(x.a)}</td><td style="color:${x.ok?'inherit':'#ff7a66'};font-weight:600">${esc(x.v)}</td></tr>`).join('');
+ const fp=s.bw*s.bd;
+ $('stats').innerHTML=[[`${Math.round(fp*s.bs)} m²`,'Gross floor area'],[`${Math.round(fp/(s.lw*s.ld)*100)}%`,'Lot coverage'],[`${s.bs}`,'Storeys'],['$'+Math.round(c.tot/1000)+'k','Materials']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+ drawPlan(s);drawElev(s);team(s);
+}
+
+document.querySelectorAll('#f input,#f select').forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('#details input').forEach(el=>el.addEventListener('input',details));
+$('af').addEventListener('submit',e=>{
+ e.preventDefault();const n=$('an').value.trim();if(!n)return;
+ const key='c_'+n.toLowerCase().replace(/[^a-z0-9]+/g,'');
+ J[key]={name:n,zone:$('az').value||'Residential',bylaw:$('ab').value||'Local zoning by-law',front:+$('af1').value,side:+$('af2').value,rear:+$('af3').value,height:+$('af4').value,storeys:null,cov:(+$('af5').value||40)/100,land:null,roofs:ALLR,clad:ALLC,mult:+$('af6').value||1};
+ try{const s=JSON.parse(localStorage.getItem('setback-regions')||'{}');s[key]=J[key];localStorage.setItem('setback-regions',JSON.stringify(s))}catch(err){}
+ fillJ(key);render();$('msg').textContent=`${n} added and selected`;location.hash='site';
+});
+const ro=new ResizeObserver(()=>{render();details()});ro.observe(document.body);
+render();details();
+}
+</script>
+</body>
+</html>
